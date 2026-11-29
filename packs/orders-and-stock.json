@@ -1,7 +1,7 @@
 {
   "id": "orders-and-stock",
   "kind": "department",
-  "version": 1,
+  "version": 2,
   "name": "Orders and stock",
   "about": "A head of orders and stock who checks every weekday which orders are still waiting to ship, what's on hold and what's running out, before customers have to ask.",
   "author": "OPERATOR community",
@@ -96,6 +96,7 @@
   "chains": [
     {
       "on": false,
+      "owner": { "dept": "orders_stock" },
       "key": "orders-daily",
       "name": "Orders and stock check",
       "start": { "days": "weekdays", "time": "08:00", "type": "schedule" },

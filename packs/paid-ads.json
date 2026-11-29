@@ -1,7 +1,7 @@
 {
   "id": "paid-ads",
   "kind": "department",
-  "version": 1,
+  "version": 2,
   "name": "Paid ads",
   "about": "A head of paid ads who reads spend, results and cost per result per ad each week, checks the pixel, and names the one ad change most worth making.",
   "author": "OPERATOR community",
@@ -106,6 +106,7 @@
   "chains": [
     {
       "on": false,
+      "owner": { "dept": "paid_ads" },
       "key": "paid-ads-weekly",
       "name": "Ad spend review",
       "start": { "days": "mondays", "time": "07:45", "type": "schedule" },
