@@ -1,0 +1,46 @@
+# Every pull request runs OPERATOR's own pack checks on every pack in packs/: the same code OPERATOR runs before it
+# offers a community pack (checkPack, the checks an upload gets: shape, specs, tools, widgets, budgets, no links, no
+# granted actions, no built-in id), plus the file's hash in a freshly built index. It never gets a secret: it runs on
+# the pull_request event with read-only access. A maintainer still reads every instruction before merging.
+name: pack-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: packs
+      - uses: actions/checkout@v4
+        with:
+          repository: Operator-A/Operator
+          ref: main
+          path: operator
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: operator/package-lock.json
+      - name: Install OPERATOR's checks
+        working-directory: operator
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the index for these files
+        working-directory: packs
+        run: node scripts/index.mjs
+      - name: Only pack files change
+        if: github.event_name == 'pull_request'
+        working-directory: packs
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^packs/[a-z][a-z0-9-]*\.json$' | grep -v '^index\.json$' || true)
+          if [ -n "$other" ]; then
+            echo "::warning::This pull request changes files outside packs/: $other. A maintainer reviews those by hand."
+          fi
+      - name: Run OPERATOR's pack checks
+        working-directory: operator
+        run: npm run -s packs:community -- ../packs
