@@ -37,7 +37,7 @@ jobs:
         working-directory: packs
         run: |
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
-          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^packs/[a-z][a-z0-9-]*\.json$' | grep -v '^index\.json$' || true)
+          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^packs/[a-z][a-z0-9-]*\.json$' | grep -v '^index\.json$' | grep -v '^packs/\.gitkeep$' || true)
           if [ -n "$other" ]; then
             echo "::warning::This pull request changes files outside packs/: $other. A maintainer reviews those by hand."
           fi
