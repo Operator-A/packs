@@ -1,3 +1,52 @@
 {
-  "packs": []
+  "packs": [
+    {
+      "id": "ad-watcher",
+      "kind": "agent",
+      "version": 1,
+      "sha256": "c267299ce386d702a0a85ac4668530dd4818aaa798d321ed5b693fadfc53484b",
+      "merged": "2026-11-29",
+      "pr": 2
+    },
+    {
+      "id": "discount-watcher",
+      "kind": "agent",
+      "version": 1,
+      "sha256": "94d56474ec654906f810aa3f6a264744d7c9edc64a40c99e135ac895450f5f49",
+      "merged": "2026-11-29",
+      "pr": 2
+    },
+    {
+      "id": "orders-and-stock",
+      "kind": "department",
+      "version": 1,
+      "sha256": "44eb91d2518c473fee965aab2e0ef0c5efe0631a613490013f899994c99a1b38",
+      "merged": "2026-11-29",
+      "pr": 2
+    },
+    {
+      "id": "paid-ads",
+      "kind": "department",
+      "version": 1,
+      "sha256": "4831170bd712f0be815f1dcc8bcc0535291397dd69148f567752937368707b54",
+      "merged": "2026-11-29",
+      "pr": 2
+    },
+    {
+      "id": "repeat-buyer-lead",
+      "kind": "agent",
+      "version": 1,
+      "sha256": "5f9c0490f333bdddb05d1c6947a7118169293f294ab0aed4e91a320b54d8db8b",
+      "merged": "2026-11-29",
+      "pr": 2
+    },
+    {
+      "id": "returns-desk",
+      "kind": "agent",
+      "version": 1,
+      "sha256": "6ff59ebd320718d288d0e7a269919f35e269b1383c4a527bb9660145fd4593e4",
+      "merged": "2026-11-29",
+      "pr": 2
+    }
+  ]
 }
