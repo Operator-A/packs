@@ -19,18 +19,18 @@
     {
       "id": "orders-and-stock",
       "kind": "department",
-      "version": 1,
-      "sha256": "44eb91d2518c473fee965aab2e0ef0c5efe0631a613490013f899994c99a1b38",
+      "version": 2,
+      "sha256": "ed3ee0f607027cda4312cb3805b17e4165fef3e69b28645058140466ccd0bbfa",
       "merged": "2026-11-29",
-      "pr": 2
+      "pr": 3
     },
     {
       "id": "paid-ads",
       "kind": "department",
-      "version": 1,
-      "sha256": "4831170bd712f0be815f1dcc8bcc0535291397dd69148f567752937368707b54",
+      "version": 2,
+      "sha256": "4e16a389c4e8be8727de8ab44dfa76efc0d0176ba9ded26a0814ef555f0a8cfb",
       "merged": "2026-11-29",
-      "pr": 2
+      "pr": 3
     },
     {
       "id": "repeat-buyer-lead",
