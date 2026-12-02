@@ -9,6 +9,12 @@
       "pr": 2
     },
     {
+      "id": "brand",
+      "kind": "department",
+      "version": 1,
+      "sha256": "bd9413caaabd598b99d22a4c43ade0139717d40408efe0ba46160673edce703b"
+    },
+    {
       "id": "discount-watcher",
       "kind": "agent",
       "version": 1,
