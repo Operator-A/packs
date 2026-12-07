@@ -17,7 +17,7 @@
         [{ "w": "needs", "span": 3 }],
         [{ "w": "report", "span": 2 }, { "w": "waiting_tile" }],
         [{ "w": "run_metric", "agent": "brand_head", "key": "drafts_decided", "label": "Drafts decided, last 7 days", "unit": "count" }, { "w": "run_metric", "agent": "brand_head", "key": "drafts_rejected", "label": "Rejected", "unit": "count" }, { "w": "run_metric", "agent": "brand_strategist", "key": "kept_sections", "label": "Brand book sections kept", "unit": "count" }],
-        [{ "w": "runs_chart" }, { "w": "drafts" }, { "w": "spend" }],
+        [{ "w": "runs_chart" }, { "w": "drafts" }, { "w": "scoreboard", "span": 1 }],
         [{ "w": "agents", "span": 3 }]
       ]
     }

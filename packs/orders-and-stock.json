@@ -18,7 +18,7 @@
         [{ "w": "report", "span": 2 }, { "w": "measure_tile", "measure": "orders_month" }],
         [{ "w": "run_metric", "agent": "orders_head", "key": "to_ship", "label": "Orders to ship", "unit": "count" }, { "w": "run_metric", "agent": "orders_head", "key": "on_hold", "label": "Orders on hold", "unit": "count" }, { "w": "run_metric", "agent": "orders_head", "key": "partly_shipped", "label": "Partly shipped", "unit": "count" }],
         [{ "w": "series_chart", "field": "orders", "days": 30, "span": 2 }, { "w": "waiting_tile" }],
-        [{ "w": "runs_chart" }, { "w": "drafts" }, { "w": "spend" }],
+        [{ "w": "runs_chart" }, { "w": "drafts" }, { "w": "scoreboard", "span": 1 }],
         [{ "w": "agents", "span": 3 }]
       ]
     }
