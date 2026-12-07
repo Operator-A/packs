@@ -32,6 +32,7 @@
       "icon": "package",
       "hue": "#8FCB9B",
       "daily_budget_usd": 0.5,
+      "number": {"key": "to_ship", "label": "Orders waiting to ship", "better": "down", "target": 5},
       "manual_only": false
     }
   ],
