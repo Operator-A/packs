@@ -32,7 +32,6 @@
       "icon": "megaphone",
       "hue": "#F2B279",
       "daily_budget_usd": 1,
-      "number": {"key": "active_over_target", "label": "Live ads over target", "better": "down", "target": 0},
       "manual_only": false
     }
   ],
