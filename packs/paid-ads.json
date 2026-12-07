@@ -18,7 +18,7 @@
         [{ "w": "report", "span": 2 }, { "w": "measure_tile", "measure": "orders_month" }],
         [{ "w": "run_metric", "agent": "paid_ads_head", "key": "spend", "label": "Ad spend, last 7 days", "unit": "usd" }, { "w": "run_metric", "agent": "paid_ads_head", "key": "cost_per_result", "label": "Cost per result", "unit": "usd" }, { "w": "run_metric", "agent": "paid_ads_head", "key": "active_over_target", "label": "Live ads over target", "unit": "count" }],
         [{ "w": "series_chart", "field": "revenue", "days": 30, "span": 2 }, { "w": "goal_tile" }],
-        [{ "w": "runs_chart" }, { "w": "drafts" }, { "w": "spend" }],
+        [{ "w": "runs_chart" }, { "w": "drafts" }, { "w": "scoreboard", "span": 1 }],
         [{ "w": "agents", "span": 3 }]
       ]
     }
