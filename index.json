@@ -1,60 +1,28 @@
 {
   "packs": [
     {
-      "id": "ad-watcher",
-      "kind": "agent",
-      "version": 1,
-      "sha256": "c267299ce386d702a0a85ac4668530dd4818aaa798d321ed5b693fadfc53484b",
-      "merged": "2026-11-29",
-      "pr": 2
-    },
-    {
       "id": "brand",
       "kind": "department",
-      "version": 1,
-      "sha256": "bd9413caaabd598b99d22a4c43ade0139717d40408efe0ba46160673edce703b",
-      "merged": "2026-12-02",
-      "pr": 4
-    },
-    {
-      "id": "discount-watcher",
-      "kind": "agent",
-      "version": 1,
-      "sha256": "94d56474ec654906f810aa3f6a264744d7c9edc64a40c99e135ac895450f5f49",
-      "merged": "2026-11-29",
-      "pr": 2
+      "version": 2,
+      "sha256": "aedf2a1fb84754daffc9072a3695d8a6c729d10ae3be94da58ba9aeeeb18bb5d",
+      "merged": "2026-12-07",
+      "pr": 5
     },
     {
       "id": "orders-and-stock",
       "kind": "department",
       "version": 2,
-      "sha256": "ed3ee0f607027cda4312cb3805b17e4165fef3e69b28645058140466ccd0bbfa",
-      "merged": "2026-11-29",
-      "pr": 3
+      "sha256": "a2d689839fc5eab283b0e9c0faf6fc599cd203676dec99b942ae23d6f6185531",
+      "merged": "2026-12-07",
+      "pr": 5
     },
     {
       "id": "paid-ads",
       "kind": "department",
       "version": 2,
-      "sha256": "4e16a389c4e8be8727de8ab44dfa76efc0d0176ba9ded26a0814ef555f0a8cfb",
-      "merged": "2026-11-29",
-      "pr": 3
-    },
-    {
-      "id": "repeat-buyer-lead",
-      "kind": "agent",
-      "version": 1,
-      "sha256": "5f9c0490f333bdddb05d1c6947a7118169293f294ab0aed4e91a320b54d8db8b",
-      "merged": "2026-11-29",
-      "pr": 2
-    },
-    {
-      "id": "returns-desk",
-      "kind": "agent",
-      "version": 1,
-      "sha256": "6ff59ebd320718d288d0e7a269919f35e269b1383c4a527bb9660145fd4593e4",
-      "merged": "2026-11-29",
-      "pr": 2
+      "sha256": "d2e4fb0be287951e4d97318ae6d9c7b3368f9b035a07d1e576b56234f96d6766",
+      "merged": "2026-12-07",
+      "pr": 5
     }
   ]
 }
