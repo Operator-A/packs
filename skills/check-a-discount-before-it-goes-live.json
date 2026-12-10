@@ -1,0 +1,14 @@
+{
+  "id": "check-a-discount-before-it-goes-live",
+  "kind": "skill",
+  "version": 1,
+  "author": "OPERATOR community",
+  "license": "AGPL-3.0-only",
+  "needs_operator": "0.1.0",
+  "title": "Check a discount before it goes live",
+  "when": "Before staging any discount code. Compare it with recent promotions and the margin floor in the Handbook.",
+  "steps": "1. Read the discount codes and note the last three promotions: how much off, how long, how many uses.\n2. Compare the new code with them. Flag it if it is deeper or longer than all three.\n3. Check the margin floor in the Handbook's Policies. If the discount would go under it, stop and say so instead of staging it.\n4. Keep the use limit and end date as tight as the goal allows.\n5. In your notes, give the goal in one line and why this size of discount fits it.\n6. Stage it as a draft for the owner's approval. Never start one that skips approval.",
+  "uses": [
+    "shopify_discount_codes"
+  ]
+}

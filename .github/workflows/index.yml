@@ -1,10 +1,10 @@
-# After a merge to main, puts each new or changed pack in index.json with its sha256, the day it was merged and its
+# After a merge to main, puts each new or changed pack (and skill) in index.json with its sha256, the day it was merged and its
 # pull request, and commits that. OPERATOR offers a pack only while its file matches the hash listed here.
 name: index
 on:
   push:
     branches: [main]
-    paths: ["packs/**"]
+    paths: ["packs/**", "skills/**"]
 permissions:
   contents: write
   pull-requests: read

@@ -1,4 +1,4 @@
-# Every pull request runs OPERATOR's own pack checks on every pack in packs/: the same code OPERATOR runs before it
+# Every pull request runs OPERATOR's own pack checks on every pack in packs/ (and its skill checks on every skill in skills/): the same code OPERATOR runs before it
 # offers a community pack (checkPack, the checks an upload gets: shape, specs, tools, widgets, budgets, no links, no
 # granted actions, no built-in id), plus the file's hash in a freshly built index. It never gets a secret: it runs on
 # the pull_request event with read-only access. A maintainer still reads every instruction before merging.
@@ -37,7 +37,7 @@ jobs:
         working-directory: packs
         run: |
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
-          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^packs/[a-z][a-z0-9-]*\.json$' | grep -v '^index\.json$' | grep -v '^packs/\.gitkeep$' || true)
+          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^packs/[a-z][a-z0-9-]*\.json$' | grep -v '^skills/[a-z][a-z0-9-]*\.json$' | grep -v '^index\.json$' | grep -v '^packs/\.gitkeep$' || true)
           if [ -n "$other" ]; then
             echo "::warning::This pull request changes files outside packs/: $other. A maintainer reviews those by hand."
           fi

@@ -1,0 +1,15 @@
+{
+  "id": "write-a-back-in-stock-email",
+  "kind": "skill",
+  "version": 1,
+  "author": "OPERATOR community",
+  "license": "AGPL-3.0-only",
+  "needs_operator": "0.1.0",
+  "title": "Write a back-in-stock email",
+  "when": "An item returns to stock. Name it, say how many are available, and keep it to one call to action.",
+  "steps": "1. Check the stock level for the item so the number you give is current.\n2. Subject line: the item's name and that it is back, under 45 characters.\n3. First line: it is back, and how many are available if that is under 50.\n4. One short paragraph on why people liked it, using only facts from the product record.\n5. One call to action that points to the product. No second offer.\n6. Match the Voice chapter of the Handbook. It is a draft for the owner to send.",
+  "uses": [
+    "shopify_stock_levels",
+    "shopify_product_copy"
+  ]
+}
