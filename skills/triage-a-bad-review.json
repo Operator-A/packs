@@ -1,0 +1,14 @@
+{
+  "id": "triage-a-bad-review",
+  "kind": "skill",
+  "version": 1,
+  "author": "OPERATOR community",
+  "license": "AGPL-3.0-only",
+  "needs_operator": "0.1.0",
+  "title": "Triage a bad review",
+  "when": "A one or two star review arrives. Sort it as product, shipping or service, and draft a calm reply.",
+  "steps": "1. Read the review twice. Sort it: product, shipping or service. If it is more than one, pick the main one and note the other.\n2. If an order is mentioned, find it by number and note what happened, using only what the order shows.\n3. Draft a reply of three to four sentences: thank them, name the problem in their words, and say what happens next.\n4. Never argue, blame the customer or a carrier, or promise a refund or a replacement.\n5. In your notes, suggest one change that would stop this happening again, if there is a clear one.\n6. The reply is a draft. The owner decides whether it goes out.",
+  "uses": [
+    "shopify_recent_orders"
+  ]
+}

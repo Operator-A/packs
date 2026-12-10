@@ -1,6 +1,6 @@
 # OPERATOR community packs
 
-Department and agent packs that people share with everyone on [OPERATOR](https://github.com/Operator-A/Operator).
+Department and agent packs, and skills, that people share with everyone on [OPERATOR](https://github.com/Operator-A/Operator).
 Each pack is a JSON file in `packs/`. A pack gets in only through a pull request that passes OPERATOR's own pack
 checks and that a maintainer merges. After that it shows under **Community** on the Packs page of every business on
 OPERATOR, with its author's name.
@@ -50,6 +50,26 @@ good result and playbook, and checks that:
 After a merge, the **index** workflow adds the pack to `index.json` with its sha256, the day it was merged and its pull
 request, and commits that to `main`. Run `node scripts/index.mjs` to build the index yourself.
 
+## Skills
+
+A skill is a written way to do a task: a title, when to use it and the steps. Skills live in `skills/`, one JSON file
+each, and show under **Community** on the Skills page's **Browse more** in every business on OPERATOR, with the author's
+name. A skill is words only: it never gives an agent a tool or an action, and adding one puts it in a business's library
+switched on for no agent. Its owner picks the agents.
+
+To share one:
+
+1. In OPERATOR, open the skill and choose **Export**. Set `author` to the name you want shown and replace any word that
+   names your business. Give it a short `id` (lowercase letters, digits and dashes) and name the file `<id>.json`.
+2. Here on GitHub, choose **Add file → Upload files**, put it in `skills/` and start a pull request.
+3. The **pack-check** check runs OPERATOR's own skill checks: the shape, the caps (a title of 60 characters, when to use
+   it 160, steps 4,000), Uses only tools agents can be given, and no email address, phone number or link anywhere.
+4. A maintainer reads the steps, then merges it or says what to change. They check that nothing names a real business or
+   person, and that no step asks an agent to work around an approval, invent facts or contact people on its own.
+
+To ship a newer version, upload the file again with a higher `version`. A business that added the older one is offered
+the newer version on the skill's page with what changed; nothing changes until its owner takes it.
+
 ## License
 
-Packs are shared under AGPL-3.0-only, the license each pack file names.
+Packs and skills are shared under AGPL-3.0-only, the license each file names.
