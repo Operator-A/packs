@@ -1,4 +1,4 @@
-# Every pull request runs OPERATOR's own skill checks on every skill in skills/: the same code OPERATOR runs before it
+# Every pull request runs OPERATOR's own checks on every skill in skills/ and every job in jobs/: the same code OPERATOR runs before it
 # offers a community skill, plus the file's hash in a freshly built index. (Packs left with the agents, decided 2026-12-13.) It never gets a secret: it runs on
 # the pull_request event with read-only access. A maintainer still reads every instruction before merging.
 name: pack-check
@@ -36,10 +36,10 @@ jobs:
         working-directory: packs
         run: |
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
-          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^skills/[a-z][a-z0-9-]*\.json$' | grep -v '^index\.json$' || true)
+          other=$(git diff --name-only FETCH_HEAD HEAD | grep -v '^skills/[a-z][a-z0-9-]*\.json$' | grep -v '^jobs/[a-z][a-z0-9-]*\.json$' | grep -v '^index\.json$' || true)
           if [ -n "$other" ]; then
-            echo "::warning::This pull request changes files outside skills/: $other. A maintainer reviews those by hand."
+            echo "::warning::This pull request changes files outside skills/ and jobs/: $other. A maintainer reviews those by hand."
           fi
-      - name: Run OPERATOR's skill checks
+      - name: Run OPERATOR's skill and job checks
         working-directory: operator
         run: npm run -s packs:community -- ../packs
