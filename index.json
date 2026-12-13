@@ -22,5 +22,17 @@
       "merged": "2026-12-10",
       "pr": 6
     }
+  ],
+  "jobs": [
+    {
+      "id": "check-live-discount-codes",
+      "version": 1,
+      "sha256": "ccf6425ec3c4c5131b1c525ab257876b1118b70e0448e64c2f38648d8275287e"
+    },
+    {
+      "id": "weekly-site-visits",
+      "version": 1,
+      "sha256": "4f9d498368ca766039e4cfce45c36eef431422fe91b8f6127f72f66ea8f040d4"
+    }
   ]
 }

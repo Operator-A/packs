@@ -1,0 +1,46 @@
+{
+  "id": "check-live-discount-codes",
+  "kind": "job",
+  "version": 1,
+  "author": "OPERATOR community",
+  "license": "AGPL-3.0-only",
+  "needs_operator": "0.1.0",
+  "department": "Store",
+  "title": "Check live discount codes",
+  "blurb": "Lists the discount codes that are live, the ones close to their use limit or end date, and any that look forgotten.",
+  "why": "Old discount codes keep working long after a promotion ends, and a code near its limit can surprise a customer at checkout. This reads your codes once a week and points out the ones worth a look. It changes nothing.",
+  "budgetUsd": 1,
+  "steps": [
+    {
+      "key": "read_codes",
+      "kind": "model",
+      "model": "claude-haiku-5-5",
+      "shape": "list",
+      "title": "Read the live codes",
+      "tools": ["shopify_discount_codes"],
+      "waitsOn": [],
+      "doneWhen": "There is one line per live code, or a line saying none are live",
+      "instructions": "Read Discount codes. List only the codes whose status is active, newest first, at most 20. For each, one line: the code, its title, the percent or amount off, uses so far and its use limit, and its end date, all copied exactly as the tool gives them. Never work a number out yourself. If none are active, say so in one line."
+    },
+    {
+      "key": "point_out",
+      "kind": "model",
+      "model": "claude-sonnet-5-5",
+      "shape": "text",
+      "title": "Point out the ones worth a look",
+      "tools": [],
+      "waitsOn": ["read_codes"],
+      "doneWhen": "There is a short note with at most five codes worth a look, each with why",
+      "instructions": "From step 1's list, point out at most five codes worth a look, each with one line on why: uses are close to the use limit, the end date is within a week, it has no end date and no use limit, or its title reads like a promotion that has already ended. Copy every number exactly as step 1 gave it. If nothing stands out, say so in one line. Suggest nothing to change in the store: the owner decides."
+    },
+    {
+      "key": "decide",
+      "kind": "you",
+      "ask": "pick",
+      "title": "Decide",
+      "options": ["Leave them as they are", "I'll change some in the store"],
+      "waitsOn": ["point_out"],
+      "doneWhen": "You picked"
+    }
+  ]
+}
