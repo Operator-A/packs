@@ -1,30 +1,5 @@
 {
-  "packs": [
-    {
-      "id": "brand",
-      "kind": "department",
-      "version": 2,
-      "sha256": "aedf2a1fb84754daffc9072a3695d8a6c729d10ae3be94da58ba9aeeeb18bb5d",
-      "merged": "2026-12-07",
-      "pr": 5
-    },
-    {
-      "id": "orders-and-stock",
-      "kind": "department",
-      "version": 2,
-      "sha256": "a2d689839fc5eab283b0e9c0faf6fc599cd203676dec99b942ae23d6f6185531",
-      "merged": "2026-12-07",
-      "pr": 5
-    },
-    {
-      "id": "paid-ads",
-      "kind": "department",
-      "version": 2,
-      "sha256": "d2e4fb0be287951e4d97318ae6d9c7b3368f9b035a07d1e576b56234f96d6766",
-      "merged": "2026-12-07",
-      "pr": 5
-    }
-  ],
+  "packs": [],
   "skills": [
     {
       "id": "check-a-discount-before-it-goes-live",
