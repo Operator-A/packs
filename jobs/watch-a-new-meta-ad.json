@@ -1,0 +1,56 @@
+{
+  "id": "watch-a-new-meta-ad",
+  "kind": "job",
+  "version": 1,
+  "author": "OPERATOR community",
+  "license": "AGPL-3.0-only",
+  "needs_operator": "0.1.0",
+  "department": "Marketing",
+  "title": "Watch a new Meta ad",
+  "blurb": "Reads your running ads' spend and cost per purchase against your target, says keep, change or pause, and proposes a pause for you to approve.",
+  "why": "A new ad needs a look every few days: is it spending, and is a purchase costing more than you can afford? This reads Meta's numbers, says what it would do and why, and proposes pausing only an ad over your own target. It never changes a budget or starts anything.",
+  "budgetUsd": 1,
+  "steps": [
+    {
+      "key": "read_ads",
+      "kind": "model",
+      "model": "claude-haiku-5-5",
+      "shape": "text",
+      "title": "Read the running ads",
+      "tools": ["meta_ad_accounts", "meta_ad_results"],
+      "waitsOn": [],
+      "doneWhen": "There is one line per running ad, or a line saying none are running",
+      "instructions": "Read Ad accounts, then Ad results for the last 7 days with purchase as the result. List only ads that are running, at most 10, highest spend first. For each, one line: the ad's name, spend, purchases and cost per purchase, all copied exactly as the tool gives them, and whether the tool marks it over the owner's target. Never work a number out yourself. If none are running, say so in one line."
+    },
+    {
+      "key": "judge",
+      "kind": "model",
+      "model": "claude-sonnet-5-5",
+      "shape": "text",
+      "title": "Say keep, change or pause",
+      "tools": [],
+      "waitsOn": ["read_ads"],
+      "doneWhen": "Each ad has keep, change or pause with one line on why, and one lesson for the next ad",
+      "instructions": "For each ad in step 1, say one of: keep (under target, or too new to judge: fewer than 3 days or fewer than 3 purchases), change (near the target: try a new hook or picture) or pause (over the owner's target). One line on why, copying the numbers exactly as step 1 gave them. Then one line: the lesson for the next ad's concept. Suggest nothing about budgets."
+    },
+    {
+      "key": "decide",
+      "kind": "you",
+      "ask": "pick",
+      "title": "Decide",
+      "options": ["Propose pausing the ones over target", "Keep them all running"],
+      "waitsOn": ["judge"],
+      "doneWhen": "You picked"
+    },
+    {
+      "key": "pause",
+      "kind": "action",
+      "model": "claude-haiku-5-5",
+      "title": "Propose the pauses",
+      "tools": ["meta_ad_accounts", "meta_ad_results"],
+      "action": "meta_pause_ad",
+      "waitsOn": ["decide"],
+      "instructions": "Only if the owner picked Propose pausing the ones over target in step 3: read Ad results for the last 7 days with purchase as the result, and stage one pause for each running ad the tool marks over the owner's target, with result purchase and period last 7 days, and one line on why. If the owner picked Keep them all running, stage nothing and say so."
+    }
+  ]
+}

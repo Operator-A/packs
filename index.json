@@ -32,6 +32,16 @@
       "pr": 8
     },
     {
+      "id": "make-a-meta-ad",
+      "version": 1,
+      "sha256": "79722a41d8b085d72e0035a7bf6113dc60aede9498201b8ee85ce12743a6f55d"
+    },
+    {
+      "id": "watch-a-new-meta-ad",
+      "version": 1,
+      "sha256": "ce5304e275e299d750b0eb2660012616a305a6cafc86c1cc8e5961e5718a7f40"
+    },
+    {
       "id": "weekly-site-visits",
       "version": 1,
       "sha256": "4f9d498368ca766039e4cfce45c36eef431422fe91b8f6127f72f66ea8f040d4",
