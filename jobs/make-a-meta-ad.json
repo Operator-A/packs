@@ -1,0 +1,134 @@
+{
+  "id": "make-a-meta-ad",
+  "kind": "job",
+  "version": 1,
+  "author": "OPERATOR community",
+  "license": "AGPL-3.0-only",
+  "needs_operator": "0.1.0",
+  "department": "Marketing",
+  "title": "Make a Meta ad",
+  "blurb": "From one product to a ready ad: the buyer, three concepts, pictures, a short video and two captions to compare. You launch it in Meta yourself.",
+  "why": "Making one ad by hand takes a buyer sketch, concepts, prompts, pictures, video and captions before Meta is even open. This does the making, asks you at each call that is yours, and hands you files and words to launch. OPERATOR never makes, starts or pays for an ad.",
+  "budgetUsd": 4,
+  "steps": [
+    {
+      "key": "product",
+      "kind": "you",
+      "ask": "text",
+      "title": "Name the product to advertise",
+      "goesIn": "The product's exact title as your store shows it, and the offer if there is one (an offer you already set up)",
+      "waitsOn": [],
+      "doneWhen": "You wrote it"
+    },
+    {
+      "key": "buyer",
+      "kind": "model",
+      "model": "claude-sonnet-5-5",
+      "shape": "text",
+      "check": true,
+      "title": "Sketch the buyer",
+      "tools": ["shopify_recent_orders", "shopify_product_copy", "product_facts", "handbook"],
+      "waitsOn": ["product"],
+      "doneWhen": "There is a short buyer sketch you said looks right",
+      "instructions": "Sketch who buys the product the owner named in step 1. First read the Handbook's voice and audience sections. Then read Recent orders, Product copy and Product facts for that product. Write at most 200 words: who they are, the one problem the product solves for them, the words they would use for it, and their two most likely doubts. Say which parts come from the store's orders and which are your guess; with few or no orders, say so plainly and keep it short. Never put a customer's name, email or address in it."
+    },
+    {
+      "key": "concepts",
+      "kind": "model",
+      "model": "claude-sonnet-5-5",
+      "shape": "list",
+      "title": "Pitch three ad concepts",
+      "tools": ["shopify_product_copy", "product_facts", "handbook"],
+      "waitsOn": ["buyer"],
+      "doneWhen": "There are three concepts, each with an angle, a hook and the picture it needs",
+      "instructions": "Pitch exactly three ad concepts for the product in step 1, for the buyer in step 2, in the Handbook's voice. Number them 1, 2 and 3. For each, one line: the angle, the hook a viewer sees in the first three seconds, and the one picture the ad is built on. Facts about the product come only from its own Product copy row and Product facts; never add a number, origin, material, certification or award that isn't there."
+    },
+    {
+      "key": "pick_concept",
+      "kind": "you",
+      "ask": "pick",
+      "title": "Pick a concept",
+      "options": ["Concept 1", "Concept 2", "Concept 3"],
+      "waitsOn": ["concepts"],
+      "doneWhen": "You picked"
+    },
+    {
+      "key": "prompt",
+      "kind": "model",
+      "model": "claude-sonnet-5-5",
+      "shape": "text",
+      "title": "Write the picture prompt",
+      "tools": ["shopify_product_copy", "handbook"],
+      "waitsOn": ["concepts", "pick_concept"],
+      "doneWhen": "There is one picture prompt of at most 600 characters",
+      "instructions": "Write one prompt for a picture model, for the concept the owner picked in step 4. Describe a tall phone-screen photo: the subject, the setting, the light, the mood and the colors, in the Handbook's look if it has one. The product must look like it does in Product copy; say what it looks like rather than naming the brand. No words, prices, logos or people's faces in the picture. At most 600 characters. Hand on only the prompt."
+    },
+    {
+      "key": "pictures",
+      "kind": "picture",
+      "model": "gpt-image-2.5-flare",
+      "size": "1024x1536",
+      "count": 3,
+      "title": "Make three pictures",
+      "waitsOn": ["prompt"],
+      "instructions": "Make a tall photo for a phone-screen ad, following the picture prompt in the notes exactly. Make each of the three a little different in framing. No words, prices or logos in the picture."
+    },
+    {
+      "key": "pick_picture",
+      "kind": "you",
+      "ask": "choose",
+      "from": "pictures",
+      "title": "Pick the picture",
+      "waitsOn": ["pictures"],
+      "doneWhen": "You picked a picture"
+    },
+    {
+      "key": "video",
+      "kind": "video",
+      "model": "gen4_turbo",
+      "from": "pick_picture",
+      "seconds": 5,
+      "title": "Turn it into a 5 second video",
+      "waitsOn": ["pick_picture"],
+      "instructions": "Slow, steady camera push in on the subject. Keep the product still and unchanged. Soft natural movement in the light and background only. No text."
+    },
+    {
+      "key": "captions",
+      "kind": "compare",
+      "model": "claude-sonnet-5-5",
+      "modelB": "gpt-6.2-sol",
+      "title": "Write the caption two ways",
+      "waitsOn": ["buyer", "concepts", "pick_concept"],
+      "instructions": "Write the words for a Meta ad for the concept the owner picked in step 4, for the buyer in step 2. Write: Primary text (at most 125 characters before it would be cut off), Headline (at most 40 characters), Description (at most 30 characters) and a call to action from Shop now, Learn more or Sign up. Use only facts that earlier steps quoted from the store's product data; never add a number, origin, material, certification, award, price or discount that isn't there. No links, no hashtags, no emoji unless the Handbook uses them."
+    },
+    {
+      "key": "check_caption",
+      "kind": "model",
+      "model": "claude-haiku-5-5",
+      "shape": "text",
+      "title": "Check the caption against the facts",
+      "tools": ["shopify_product_copy", "product_facts"],
+      "waitsOn": ["captions"],
+      "doneWhen": "There is a checked caption and one line on what changed",
+      "instructions": "Check the caption the owner picked in step 9 against the product's own Product copy row and Product facts. Take out any number, origin, material, certification word, award, price, discount or claim that isn't in that data, and any link. Check Primary text is at most 125 characters, Headline at most 40 and Description at most 30; shorten if not. Keep the voice. Hand on the checked caption in the same shape, then one line saying what you changed, or Nothing changed."
+    },
+    {
+      "key": "launch",
+      "kind": "you",
+      "ask": "done",
+      "title": "Set it up and launch it in Meta",
+      "goesIn": "The picture from step 7, the video from step 8 and the caption from step 10. In Meta Ads Manager you make the campaign, pick the daily budget and end date, upload, paste the words, check the previews and press Publish",
+      "waitsOn": ["pick_picture", "video", "check_caption"],
+      "doneWhen": "The ad shows Active in Meta"
+    },
+    {
+      "key": "target",
+      "kind": "you",
+      "ask": "done",
+      "title": "Set your cost target in OPERATOR",
+      "goesIn": "On Connections, Meta Ads, the most you will pay for one purchase. The job Watch a new Meta ad only proposes pausing an ad that costs more than this",
+      "waitsOn": ["launch"],
+      "doneWhen": "Your target is saved"
+    }
+  ]
+}
