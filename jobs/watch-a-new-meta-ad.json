@@ -50,7 +50,7 @@
       "tools": ["meta_ad_accounts", "meta_ad_results"],
       "action": "meta_pause_ad",
       "waitsOn": ["decide"],
-      "instructions": "Only if the owner picked Propose pausing the ones over target in step 3: read Ad results for the last 7 days with purchase as the result, and stage one pause for each running ad the tool marks over the owner's target, with result purchase and period last 7 days, and one line on why. If the owner picked Keep them all running, stage nothing and say so."
+      "instructions": "Only if the owner picked Propose pausing the ones over target in step 3: read Ad results for the last 7 days with purchase as the result, and stage one pause for each running ad the tool marks over the owner's target, with result purchase and period last 7 days, and one line on why. If the owner picked Keep them all running, or no running ad is over the target, stage nothing and start your result with NOTHING TO PROPOSE: and why."
     }
   ]
 }
