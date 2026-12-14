@@ -27,7 +27,8 @@ function lines(folder, had, withKind) {
     const same = prev && prev.sha256 === line.sha256;
     if (same && prev.merged) line.merged = prev.merged;
     if (same && prev.pr) line.pr = prev.pr;
-    if (!same && stamp) { line.merged = stamp.merged; if (Number.isInteger(stamp.pr) && stamp.pr > 0) line.pr = stamp.pr; }
+    // A line with no merge day yet is stamped too: a pull request may have listed its own file in index.json.
+    if (stamp && !(same && prev.merged)) { line.merged = stamp.merged; if (Number.isInteger(stamp.pr) && stamp.pr > 0) line.pr = stamp.pr; }
     return line;
   }).filter(Boolean);
 }
