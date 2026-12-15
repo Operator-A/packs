@@ -1,7 +1,7 @@
 {
   "id": "make-a-meta-ad",
   "kind": "job",
-  "version": 1,
+  "version": 2,
   "author": "OPERATOR community",
   "license": "AGPL-3.0-only",
   "needs_operator": "0.1.0",
@@ -41,14 +41,14 @@
       "tools": ["shopify_product_copy", "product_facts", "handbook"],
       "waitsOn": ["buyer"],
       "doneWhen": "There are three concepts, each with an angle, a hook and the picture it needs",
-      "instructions": "Pitch exactly three ad concepts for the product in step 1, for the buyer in step 2, in the Handbook's voice. Number them 1, 2 and 3. For each, one line: the angle, the hook a viewer sees in the first three seconds, and the one picture the ad is built on. Facts about the product come only from its own Product copy row and Product facts; never add a number, origin, material, certification or award that isn't there."
+      "instructions": "Pitch exactly three ad concepts for the product in step 1, for the buyer in step 2, in the Handbook's voice. Put each concept on its own line starting with \"- \" (the owner picks one of these lines): the angle, the hook a viewer sees in the first three seconds, and the one picture the ad is built on. Facts about the product come only from its own Product copy row and Product facts; never add a number, origin, material, certification or award that isn't there."
     },
     {
       "key": "pick_concept",
       "kind": "you",
       "ask": "pick",
       "title": "Pick a concept",
-      "options": ["Concept 1", "Concept 2", "Concept 3"],
+      "from": "concepts",
       "waitsOn": ["concepts"],
       "doneWhen": "You picked"
     },
