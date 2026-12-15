@@ -33,10 +33,10 @@
     },
     {
       "id": "make-a-meta-ad",
-      "version": 1,
-      "sha256": "79722a41d8b085d72e0035a7bf6113dc60aede9498201b8ee85ce12743a6f55d",
-      "merged": "2026-12-14",
-      "pr": 10
+      "version": 2,
+      "sha256": "814bec6ff52904e75cf42ed87b0804ccb1cfa4870a63584033bbb7d6740724e5",
+      "merged": "2026-12-15",
+      "pr": 11
     },
     {
       "id": "watch-a-new-meta-ad",
