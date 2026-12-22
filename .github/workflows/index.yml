@@ -1,10 +1,10 @@
-# After a merge to main, puts each new or changed skill in index.json with its sha256, the day it was merged and its
-# pull request, and commits that. OPERATOR offers a skill only while its file matches the hash listed here.
+# After a merge to main, puts each new or changed job in index.json with its sha256, the day it was merged and its
+# pull request, and commits that. OPERATOR offers a job only while its file matches the hash listed here.
 name: index
 on:
   push:
     branches: [main]
-    paths: ["skills/**", "jobs/**"]
+    paths: ["jobs/**"]
 permissions:
   contents: write
   pull-requests: read
@@ -28,5 +28,5 @@ jobs:
           if git diff --quiet index.json; then echo "index.json is up to date"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "index.json: list the skills and jobs merged in ${{ github.sha }}" index.json
+          git commit -m "index.json: list the jobs merged in ${{ github.sha }}" index.json
           git push
