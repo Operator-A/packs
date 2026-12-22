@@ -1,4 +1,4 @@
-// Rebuilds index.json from the files in packs/, skills/ and jobs/: `node scripts/index.mjs`. Each line is a pack's (or skill's) id, kind, version and
+// Rebuilds index.json from the files in packs/ and jobs/: `node scripts/index.mjs`. Each line is a pack's (or job's) id, kind, version and
 // the sha256 of its file, so OPERATOR offers a pack only while its file is exactly what was reviewed. A line's
 // "merged" date and "pr" number are kept while the file is unchanged. After a merge, the index workflow runs
 // `node scripts/index.mjs --stamp <date> <pr>`, which puts that date and pull request on each new or changed line.
@@ -33,14 +33,13 @@ function lines(folder, had, withKind) {
   }).filter(Boolean);
 }
 const packs = lines("packs", old.packs, true);
-const skills = lines("skills", old.skills, false);
 const jobs = lines("jobs", old.jobs, false);
-const next = `${JSON.stringify({ packs, ...(skills.length ? { skills } : {}), ...(jobs.length ? { jobs } : {}) }, null, 2)}\n`;
+const next = `${JSON.stringify({ packs, ...(jobs.length ? { jobs } : {}) }, null, 2)}\n`;
 if (problems.length) { console.error(problems.map((p) => `✕ ${p}`).join("\n")); process.exit(1); }
 if (check) {
   if (readFileSync("index.json", "utf8") !== next) { console.error("✕ index.json is out of date. Run `node scripts/index.mjs` and commit it."); process.exit(1); }
-  console.log(`index.json is up to date (${packs.length} pack${packs.length === 1 ? "" : "s"}, ${skills.length} skill${skills.length === 1 ? "" : "s"}, ${jobs.length} job${jobs.length === 1 ? "" : "s"})`);
+  console.log(`index.json is up to date (${packs.length} pack${packs.length === 1 ? "" : "s"}, ${jobs.length} job${jobs.length === 1 ? "" : "s"})`);
 } else {
   writeFileSync("index.json", next);
-  console.log(`index.json written (${packs.length} pack${packs.length === 1 ? "" : "s"}, ${skills.length} skill${skills.length === 1 ? "" : "s"}, ${jobs.length} job${jobs.length === 1 ? "" : "s"})`);
+  console.log(`index.json written (${packs.length} pack${packs.length === 1 ? "" : "s"}, ${jobs.length} job${jobs.length === 1 ? "" : "s"})`);
 }
